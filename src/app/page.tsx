@@ -6,9 +6,6 @@ import React, { useEffect } from 'react';
 const page = () => {
   const [isVerified, setIsVerified] = React.useState(false);
   const [isPaid, setIsPaid] = React.useState(false);
-  useEffect(() => {
-    fetch('/api/product').then(res => res.json()).then(data => console.log(data));
-  }, []);
 
   const verifyPayload: VerifyCommandInput = {
     action: 'pay', // This is your action ID from the Developer Portal
@@ -85,7 +82,8 @@ const page = () => {
           sendPayment();
           return;
         }
-        handleSubmit(e); // Fixed: use the defined function
+        // Both verified and paid — submit the form normally
+        e.currentTarget.submit();
       }}>
         {/* Add your form content here */}
         <button type="submit" className='bg-blue-500 text-white px-4 py-2 rounded mx-auto block mt-4 w-fit-content'>
